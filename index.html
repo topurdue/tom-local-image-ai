@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10131c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Local AI">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <title>Local AI</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10131c;--panel:#1a2030;--line:#30394d;--txt:#f4f6fb;--muted:#aab4c7;--accent:#8ab4ff}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{padding:calc(env(safe-area-inset-top) + 18px) 18px 14px;border-bottom:1px solid var(--line);background:#141a27}
+    h1{font-size:21px;margin:0 0 5px}header p{margin:0;color:var(--muted);font-size:13px}
+    main{max-width:760px;margin:auto;padding:14px 14px calc(env(safe-area-inset-bottom) + 18px)}
+    .status,.notice{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+    .status strong{color:var(--txt)} label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+    select,button,textarea{font:inherit;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:12px}
+    select{width:100%}button{cursor:pointer;background:#263653;border-color:#40577d;font-weight:600}
+    button:disabled{opacity:.45;cursor:default}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+    .chat{min-height:34vh;max-height:48vh;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 0 12px}
+    .msg{padding:12px 14px;border-radius:14px;white-space:pre-wrap;line-height:1.45;overflow-wrap:anywhere;max-width:94%}
+    .user{align-self:flex-end;background:#29466e}.assistant{align-self:flex-start;background:var(--panel);border:1px solid var(--line)}
+    .compose{display:flex;gap:8px;align-items:flex-end}.compose textarea{flex:1;min-height:54px;max-height:140px;resize:vertical}
+    small{color:var(--muted);display:block;margin-top:10px;line-height:1.4}
+    progress{width:100%;height:8px;accent-color:var(--accent)}
+    a{color:var(--accent)}
+  </style>
+</head>
+<body>
+<header><h1>Local AI</h1><p>Private, on-device chat · no account or API key</p></header>
+<main>
+  <div class="status" id="status"><strong>Not loaded.</strong> Connect once to download the small model. After it is cached, offline use may be possible.</div>
+  <label for="model">On-device model</label>
+  <select id="model">
+    <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Qwen 2.5 · 0.5B · compact</option>
+  </select>
+  <div class="toolbar">
+    <button id="load">Load model</button><button id="clear" type="button">Clear chat</button>
+  </div>
+  <progress id="progress" max="100" value="0" hidden></progress>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <div class="compose">
+    <textarea id="prompt" placeholder="Message your local AI…" rows="2"></textarea>
+    <button id="send" disabled>Send</button>
+  </div>
+  <small>Prototype note: this is a browser-based companion, not the original Flutter/llama.cpp app. Local inference depends on Safari WebGPU, available memory, model download, and iOS storage limits. Keep this page open while generating. Do not use Private Browsing.</small>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
